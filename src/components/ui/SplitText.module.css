@@ -1,0 +1,32 @@
+/* Letter-by-letter reveal — efecto editorial. */
+@import '../../styles/variables.css';
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, .4em, 0) rotate3d(1, 0, 0, 25deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate3d(1, 0, 0, 0deg);
+    filter: blur(0);
+  }
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterReveal .9s cubic-bezier(.22, 1, .36, 1) both;
+  white-space: pre;  /* preserva espacios entre palabras */
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

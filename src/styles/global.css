@@ -1,0 +1,729 @@
+/* ═══════════════════════════════════════════════════
+   Bendita Joya — Global Utilities
+   Shared classes used by more than one component.
+   Component-specific styles live in *.module.css files.
+═══════════════════════════════════════════════════ */
+
+@import './variables.css';
+
+/* ─── Keyframes ──────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmerGold {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes skeletonShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+@keyframes ctaPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(201,168,76,.35); }
+  50%     { box-shadow: 0 4px 40px rgba(201,168,76,.65), 0 0 0 6px rgba(201,168,76,.08); }
+}
+
+@keyframes sparkleFloat {
+  0%   { opacity: 0;   transform: translate(0, 0)    scale(0)   rotate(0deg); }
+  25%  { opacity: 1;   transform: translate(var(--sx, 20px), var(--sy, -30px)) scale(1) rotate(90deg); }
+  75%  { opacity: .6;  transform: translate(var(--sx2,40px), var(--sy2,-60px)) scale(.7) rotate(200deg); }
+  100% { opacity: 0;   transform: translate(var(--sx3,60px), var(--sy3,-90px)) scale(0) rotate(360deg); }
+}
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(30px,-40px) scale(1.05); }
+  66%     { transform: translate(-20px,-20px) scale(.95); }
+}
+
+@keyframes imageSweep {
+  from { left: -75%; }
+  to   { left: 125%; }
+}
+
+/* ─── Section Layout ─────────────────────────────── */
+.section {
+  padding: 9rem 6rem;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5.6rem;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2.4rem;
+  height: 1.5px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 4vw, 4.8rem);
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 1.6rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--primary);
+}
+
+.section-desc {
+  font-size: 1.7rem;
+  color: var(--text-muted);
+  max-width: 58rem;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Section modifiers */
+.section--cream  { background: var(--cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section--pb-sm  { padding-bottom: 2rem; }
+.section--pt-sm  { padding-top: 1rem; }
+.section--pb-xl  { padding-bottom: 8rem; }
+
+.section-eyebrow--gold  { color: var(--gold-light) !important; }
+.section-title--light   { color: #fff !important; margin-top: 1rem; margin-bottom: 1.6rem; }
+.section-title--spaced  { margin-top: 1rem; margin-bottom: 1.6rem; }
+.section-desc--spaced   { margin-bottom: 3.6rem; }
+
+/* ─── Page Hero (shared by interior pages) ───────── */
+.page-hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+  padding: 9rem 6rem;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero--tall { padding: 10rem 6rem; }
+
+.page-hero__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 110%, rgba(201,168,76,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-hero__content { position: relative; z-index: 1; }
+
+.page-hero__subtitle {
+  font-size: 1.8rem;
+  color: rgba(255,255,255,.72);
+  max-width: 56rem;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ─── Buttons (shared across multiple components) ── */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-h) 100%);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 1.6rem;
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .3s var(--ease);
+  box-shadow: 0 4px 16px rgba(107,61,143,.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(107,61,143,.4);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--dark);
+  box-shadow: 0 4px 16px rgba(201,168,76,.35);
+}
+
+.btn-gold:hover { box-shadow: 0 8px 28px rgba(201,168,76,.45); }
+
+.btn-ghost-white {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,.12);
+  border: 1.5px solid rgba(255,255,255,.35);
+  color: #fff;
+  padding: 1.4rem 3rem;
+  border-radius: var(--r);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .3s, border-color .3s;
+}
+
+.btn-ghost-white:hover {
+  background: rgba(255,255,255,.22);
+  border-color: rgba(255,255,255,.6);
+  color: #fff;
+}
+
+.btn-outline-danger {
+  background: transparent;
+  color: #c0392b;
+  border: 1.5px solid #c0392b;
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: .8rem 1.8rem;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .25s var(--ease);
+}
+
+.btn-outline-danger:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+.btn-magnetic {
+  transition: transform .25s cubic-bezier(.22,1,.36,1),
+              box-shadow .25s var(--ease);
+}
+
+/* ─── Hero CTA (used in PaginaInicio + PaginaNoEncontrada) */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 1.4rem 3.2rem;
+  border-radius: var(--r);
+  border: none;
+  cursor: pointer;
+  transition: all .3s var(--ease);
+  box-shadow: 0 4px 20px rgba(201,168,76,.4);
+  text-decoration: none;
+  animation: heroEntrance .7s 1s cubic-bezier(.22,1,.36,1) both,
+             ctaPulse 3s 1.7s ease-in-out infinite;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201,168,76,.5);
+}
+
+.hero-cta svg { transition: transform .3s var(--ease); }
+.hero-cta:hover svg { transform: translateX(4px); }
+.hero-cta:active { transform: scale(.97) translateY(1px); }
+.hero-cta--inline { display: inline-flex; }
+
+/* ─── Alert (shared across form pages) ──────────── */
+.alert {
+  padding: 1.4rem 1.8rem;
+  border-radius: var(--r);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.6rem;
+}
+
+.alert-error   { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+.alert-info    { background: rgba(107,61,143,.08); border: 1px solid rgba(107,61,143,.25); color: var(--primary); }
+
+/* ─── Forms (shared by contact, registro, login) ── */
+.form-group {
+  margin-bottom: 2.4rem;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: .8rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 1.4rem 1.8rem;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(107,61,143,.12);
+}
+
+.form-textarea { resize: vertical; min-height: 14rem; }
+
+/* ─── Page route transitions ──────────────────── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); filter: blur(2px); }
+  to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+}
+.page-transition {
+  animation: pageFadeIn .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* ─── Magnetic CTA (hero-cta + .btn-magnetic) ── */
+@keyframes ctaShine {
+  0%   { background-position: -150% 0; }
+  100% { background-position:  250% 0; }
+}
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  background-position: -150% 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hero-cta { position: relative; overflow: hidden; }
+.hero-cta:hover::before {
+  animation: ctaShine 1.1s ease-in-out;
+}
+
+/* ─── Glow border en cards al hover ────────────── */
+@keyframes cardGlow {
+  0%, 100% { box-shadow: 0 8px 32px rgba(107,61,143,.14), 0 0 0 1px rgba(201,168,76,0); }
+  50%      { box-shadow: 0 14px 48px rgba(107,61,143,.22), 0 0 0 1.5px rgba(201,168,76,.35); }
+}
+.tilt-card:hover { animation: cardGlow 2.4s ease-in-out infinite; }
+
+/* ─── Section number etiquetas decorativas ─────── */
+.section-eyebrow {
+  font-variant-numeric: tabular-nums;
+}
+.section-eyebrow::before {
+  background: linear-gradient(90deg, var(--gold), transparent);
+  width: 3.2rem;
+  height: 1px;
+}
+
+/* ─── Rotating gold border — efecto "light tracing" sobre cards ── */
+@property --ring-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ringSpin {
+  to { --ring-angle: 360deg; }
+}
+
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-ring::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--ring-angle),
+    transparent 0deg,
+    rgba(201, 168, 76, .15) 60deg,
+    var(--gold) 90deg,
+    var(--gold-light) 100deg,
+    var(--gold) 110deg,
+    rgba(201, 168, 76, .15) 140deg,
+    transparent 200deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-ring:hover::before {
+  opacity: 1;
+  animation: ringSpin 3.5s linear infinite;
+}
+
+/* ─── Breathing aura — para auth cards (siempre activo) ─── */
+@keyframes auraBreathe {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 rgba(201, 168, 76, 0),
+      var(--sh-lg);
+  }
+  50% {
+    box-shadow:
+      0 0 40px 8px rgba(201, 168, 76, .18),
+      0 0 80px 16px rgba(125, 78, 165, .15),
+      var(--sh-lg);
+  }
+}
+
+.aura-gold {
+  animation: auraBreathe 4s ease-in-out infinite;
+}
+
+/* (glow-ring y aura-gold ahora SIEMPRE animan — son decorativas sutiles) */
+
+/* ─── Auth (shared by Registro + IniciarSesion) ──── */
+.auth-page {
+  min-height: calc(100vh - 7.2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--dark) 0%, #3d1f55 50%, var(--primary) 100%);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-page::before {
+  content: '';
+  position: absolute;
+  width: 60rem;
+  height: 60rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 70%);
+  top: -20%;
+  right: -10%;
+  pointer-events: none;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 5.6rem;
+  width: 100%;
+  max-width: 46rem;
+  box-shadow: var(--sh-lg), 0 0 0 1px rgba(255,255,255,.08);
+  position: relative;
+  z-index: 1;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.auth-logo img {
+  height: 7rem;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.auth-title {
+  font-family: var(--font-head);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: .8rem;
+}
+
+.auth-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 3.6rem;
+}
+
+.auth-form .form-group { margin-bottom: 2rem; }
+
+.auth-footer {
+  text-align: center;
+  margin-top: 2.4rem;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+}
+
+.auth-footer a {
+  color: var(--primary);
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.auth-footer a:hover { color: var(--primary-h); }
+
+@media (max-width: 768px) {
+  .auth-card { padding: 3.6rem 2.4rem; }
+}
+
+/* ─── Scroll Reveal system ───────────────────────── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .75s cubic-bezier(.22,1,.36,1),
+              transform .75s cubic-bezier(.22,1,.36,1);
+}
+
+.service-card.scroll-reveal  { transform: scale(.9) translateY(24px); }
+.timeline-item.scroll-reveal { transform: translateX(-32px); }
+
+.scroll-reveal--in,
+.scroll-reveal--scale-in,
+.scroll-reveal--left {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Legacy reveal classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity .75s cubic-bezier(.22,1,.36,1),
+              transform .75s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal.visible        { opacity: 1; transform: translateY(0); }
+.reveal-left           { opacity: 0; transform: translateX(-48px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-left.visible   { opacity: 1; transform: translateX(0); }
+.reveal-right          { opacity: 0; transform: translateX(48px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-right.visible  { opacity: 1; transform: translateX(0); }
+.reveal-scale          { opacity: 0; transform: scale(.88); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal-scale.visible  { opacity: 1; transform: scale(1); }
+
+/* Stagger delays */
+.d1 { transition-delay: .08s !important; }
+.d2 { transition-delay: .16s !important; }
+.d3 { transition-delay: .24s !important; }
+.d4 { transition-delay: .32s !important; }
+.d5 { transition-delay: .40s !important; }
+.d6 { transition-delay: .48s !important; }
+.d7 { transition-delay: .56s !important; }
+.d8 { transition-delay: .64s !important; }
+.d9 { transition-delay: .72s !important; }
+
+/* ─── Decorative utilities ───────────────────────── */
+.text-shimmer {
+  /* Shimmer SIEMPRE en tonos dorados — nunca pasa por blanco, así se mantiene
+     legible sobre fondos claros (crema) y oscuros (morado) por igual. */
+  background: linear-gradient(
+    90deg,
+    #8a6a1f            0%,    /* oro oscuro */
+    var(--gold)        25%,
+    var(--gold-light)  50%,   /* highlight, pero todavía dorado */
+    var(--gold)        75%,
+    #8a6a1f           100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 1px 0 rgba(107,61,143,.05);  /* soft drop sobre crema */
+  animation: shimmerGold 5s linear infinite;
+}
+
+.divider-gold {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 2.4rem 0;
+  color: var(--gold);
+  font-size: 1.2rem;
+  letter-spacing: .3em;
+}
+
+.divider-gold::before,
+.divider-gold::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-gold--centered {
+  justify-content: center;
+  color: rgba(201,168,76,.55);
+  margin-bottom: 2.4rem;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow .35s var(--ease);
+}
+
+.tilt-card:hover {
+  box-shadow: 0 24px 56px rgba(107,61,143,.22);
+}
+
+.img-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-shine::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: -75%;
+  width: 50%;
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,.18) 50%, transparent 100%);
+  transform: skewX(-15deg);
+  transition: none;
+  opacity: 0;
+}
+
+.img-shine:hover::after {
+  animation: imageSweep .65s ease;
+  opacity: 1;
+}
+
+/* ─── Sparkle particles ──────────────────────────── */
+.sparkle-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 6px 2px rgba(232,207,130,.6);
+  animation: sparkleFloat var(--dur, 4s) var(--del, 0s) ease-out infinite;
+}
+
+.sparkle-diamond {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: transparent;
+  border: 1.5px solid rgba(232,207,130,.7);
+  box-shadow: none;
+}
+
+/* ─── Floating orbs ─────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .18;
+  pointer-events: none;
+  animation: orbFloat var(--dur, 12s) ease-in-out infinite;
+}
+
+/* ─── Skeleton loading ───────────────────────────── */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--border) 25%, #f0e8f8 50%, var(--border) 75%);
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+  border-radius: var(--r);
+}
+
+.skeleton-img  { width: 100%; aspect-ratio: 1; border-radius: var(--r) var(--r) 0 0; }
+.skeleton-line { height: 1.6rem; margin-bottom: .8rem; }
+
+/* ─── Page Fallback (Suspense skeleton) ─────────── */
+.page-fallback {
+  min-height: calc(100vh - 7.2rem);
+  display: flex;
+  flex-direction: column;
+  padding: 4rem 2rem;
+}
+
+.page-fallback__bar {
+  height: .3rem;
+  width: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--dark) 0%, var(--gold) 50%, var(--dark) 100%);
+  background-size: 200% 100%;
+}
+
+/* ─── Responsive (global grid adjustments) ───────── */
+@media (max-width: 1024px) {
+  .section { padding: 6.4rem 2.4rem; }
+}
+
+/* ─── Reduce Motion ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  /* Solo desactivamos animaciones que pueden marear (gran desplazamiento,
+     blur intenso, parallax). Las animaciones decorativas de marca (brillos
+     flotando, orbs respirando, shimmer dorado, rings rotando, aura) SIGUEN
+     porque son parte del look y son MUY sutiles. */
+  .scroll-reveal,
+  .reveal, .reveal-left, .reveal-right, .reveal-scale,
+  .page-transition {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* SplitText: revelado letra-a-letra anulado, queda texto visible */
+  [class*='letter_'] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* Scroll smooth fuera */
+  html { scroll-behavior: auto !important; }
+}

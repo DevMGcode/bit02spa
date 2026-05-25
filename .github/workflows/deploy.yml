@@ -1,0 +1,75 @@
+# ═══════════════════════════════════════════════════
+# Deploy — Publica el sitio en GitHub Pages
+#
+# Se dispara solo en push a main (después de que el CI pase).
+# Usa la acción OFICIAL de GitHub Pages (más moderna y segura que la
+# gema `gh-pages` clásica — no necesita tokens manuales).
+#
+# REQUISITO MANUAL (una sola vez):
+#   GitHub → tu repo → Settings → Pages → Build and deployment
+#   → Source: "GitHub Actions"
+#
+# Tras configurar eso, cada push a main republica el sitio automáticamente
+# en https://devmgcode.github.io/bit02spa/
+# ═══════════════════════════════════════════════════
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:    # botón "Run workflow" manual en la UI de GitHub
+
+# Permisos mínimos para que la acción de Pages pueda publicar
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Solo un deploy a la vez — si llega un push nuevo mientras hay otro corriendo,
+# espera al actual sin cancelarlo (no querés interrumpir un deploy a medias).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build de producción
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'        # LTS actual, cumple engines de toda la stack moderna
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm install --prefer-offline --no-audit --no-fund
+
+      - name: Build (Vite genera /dist con el base /bit02spa)
+        run: npm run build
+
+      - name: Preparar artifact de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

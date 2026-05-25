@@ -1,0 +1,45 @@
+/* Cursor de lujo — dot + ring magnético */
+@import '../../styles/variables.css';
+
+.cursorDot,
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform, opacity;
+}
+
+/* Dot dorado sólido */
+.cursorDot {
+  width:  .8rem;
+  height: .8rem;
+  background:  var(--gold);
+  box-shadow:  0 0 10px 2px rgba(201,168,76,.7), 0 0 20px 4px rgba(201,168,76,.3);
+  transition: opacity .2s ease;
+}
+
+/* Ring outline que sigue con delay */
+.cursorRing {
+  width:  3.6rem;
+  height: 3.6rem;
+  border:        1.5px solid rgba(201,168,76,.55);
+  background:    transparent;
+  box-shadow:    0 0 12px rgba(201,168,76,.18);
+  transition:    width .35s var(--ease), height .35s var(--ease),
+                 border-color .25s var(--ease), background .25s var(--ease),
+                 opacity .2s ease;
+}
+
+/* Hover state — ring se agranda y rellena suave */
+.cursorRingActive {
+  width:  6rem;
+  height: 6rem;
+  border-color: var(--gold);
+  background:   rgba(201,168,76,.08);
+  box-shadow:   0 0 24px rgba(201,168,76,.35);
+}
+
+/* Cursor SIEMPRE visible y animando — el ring sigue al dot vía requestAnimationFrame en JS */

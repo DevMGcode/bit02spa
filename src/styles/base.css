@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════════
+   Bendita Joya — Reset & Base
+   Minimal reset + foundational element styles.
+═══════════════════════════════════════════════════ */
+
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Page-load fade */
+#root {
+  animation: fadeIn .4s ease both;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar          { width: 6px; }
+::-webkit-scrollbar-track    { background: var(--dark); }
+::-webkit-scrollbar-thumb    { background: linear-gradient(var(--gold), var(--primary)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+
+/* Accessibility: focus visible */
+:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--r);
+}
+
+button:focus-visible,
+a:focus-visible {
+  border-radius: var(--r);
+}
+
+/* Button press feel */
+button:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+/* Hide native cursor on pointer-capable devices — gold dot replaces it */
+@media (pointer: fine) {
+  html,
+  html * { cursor: none !important; }
+}

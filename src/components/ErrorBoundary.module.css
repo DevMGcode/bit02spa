@@ -1,0 +1,52 @@
+/* ErrorBoundary — crash fallback screen */
+@import '../styles/variables.css';
+
+.errorBoundary {
+  min-height: calc(100vh - 7.2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--dark) 0%, #3d1f55 100%);
+  padding: 4rem 2rem;
+}
+
+.errorBoundaryCard {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(201,168,76,.25);
+  border-radius: var(--r-lg);
+  padding: 5.6rem;
+  max-width: 48rem;
+  width: 100%;
+  text-align: center;
+}
+
+.errorBoundaryIcon {
+  font-size: 4.8rem;
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.errorBoundaryTitle {
+  font-family: var(--font-head);
+  font-size: 3.2rem;
+  color: var(--gold-light);
+  margin-bottom: 1.2rem;
+}
+
+.errorBoundaryMsg {
+  color: rgba(255,255,255,.7);
+  font-size: 1.6rem;
+  margin-bottom: 3.2rem;
+}
+
+.errorBoundaryDetail {
+  background: rgba(0,0,0,.4);
+  border-radius: var(--r);
+  padding: 1.6rem;
+  font-size: 1.2rem;
+  color: #ff8a80;
+  text-align: left;
+  margin-bottom: 2.4rem;
+  overflow: auto;
+  max-height: 12rem;
+}
