@@ -1,0 +1,146 @@
+/* PaginaProductos */
+@import '../styles/variables.css';
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Collection card */
+.collectionCard {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  box-shadow: var(--sh-md);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+
+.collectionCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sh-lg);
+}
+
+.collectionCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+
+.collectionCard:hover img { transform: scale(1.05); }
+
+.collectionCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(30,15,46,.88) 0%, rgba(30,15,46,.15) 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.8rem;
+}
+
+.collectionCardName {
+  font-family: var(--font-head);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.collectionCardPrice {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-top: .6rem;
+}
+
+.collectionCardBtn {
+  margin-top: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: rgba(201,168,76,.2);
+  border: 1.5px solid rgba(201,168,76,.6);
+  color: var(--gold-light);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  padding: .6rem 1.4rem;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  width: fit-content;
+  text-decoration: none;
+}
+
+.collectionCardBtn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--dark);
+}
+
+/* Collections grid */
+.collectionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+  gap: 2.8rem;
+}
+
+/* Filter pills */
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.filterPill {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: .7rem 1.8rem;
+  border-radius: 3rem;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  opacity: 0;
+  animation: slideUp .4s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.filterPill:hover { border-color: var(--primary); color: var(--primary); }
+
+.filterPillActive {
+  border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-h) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(107,61,143,.3);
+}
+
+/* Empty state */
+.emptyState       { text-align: center; padding: 8rem 2rem; color: var(--text-muted); }
+.emptyStateIcon   { font-size: 4rem; margin-bottom: 1.6rem; }
+.emptyStateText   { font-size: 1.8rem; }
+
+/* Products CTA */
+.productsCta {
+  margin-top: 6rem;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+  border-radius: var(--r-lg);
+  padding: 4rem;
+  text-align: center;
+  color: #fff;
+}
+
+.productsCtaEmoji   { font-size: 3rem; margin-bottom: 1.2rem; }
+.productsCtaTitle   { font-family: var(--font-head); font-size: 2.6rem; font-weight: 700; margin-bottom: 1rem; }
+.productsCtaText    { font-size: 1.6rem; color: rgba(255,255,255,.75); margin-bottom: 2.8rem; }
+.productsCtaActions { display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .collectionsGrid { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.6rem; }
+}

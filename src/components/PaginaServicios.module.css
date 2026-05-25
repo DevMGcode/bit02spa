@@ -1,0 +1,70 @@
+/* PaginaServicios */
+@import '../styles/variables.css';
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
+  gap: 2.4rem;
+}
+
+.serviceCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 3.6rem;
+  text-align: center;
+  transition: all .3s var(--ease);
+  box-shadow: var(--sh-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.serviceCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 100%);
+  transform: scaleX(0);
+  transition: transform .3s var(--ease);
+}
+
+.serviceCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-md);
+  border-color: var(--gold);
+}
+
+.serviceCard:hover::after { transform: scaleX(1); }
+
+.serviceIcon {
+  font-size: 4.8rem;
+  margin-bottom: 2rem;
+  display: block;
+  color: var(--gold);
+  font-family: var(--font-head);     /* serif estilizado */
+  line-height: 1;
+}
+
+.serviceTitle {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.serviceDesc {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.ctaCream {
+  background: var(--cream);
+  padding: 8rem 6rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}

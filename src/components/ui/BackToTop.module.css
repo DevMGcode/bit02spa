@@ -1,0 +1,42 @@
+/* BackToTop — fixed bottom-left button */
+@import '../../styles/variables.css';
+
+.backToTop {
+  position: fixed;
+  bottom: 3.2rem;
+  left: 3.2rem;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-h) 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(107,61,143,.4);
+  z-index: 500;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease),
+              box-shadow .25s var(--ease), background .25s;
+  pointer-events: none;
+}
+
+.backToTopVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.backToTop:hover {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  box-shadow: 0 6px 28px rgba(201,168,76,.45);
+}
+
+.backToTop:hover svg { stroke: var(--dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  .backToTop { transition: none !important; }
+}

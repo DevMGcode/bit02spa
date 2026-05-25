@@ -1,0 +1,318 @@
+/* Navegacion — sticky top navigation */
+@import '../styles/variables.css';
+
+@keyframes navSlideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes badgePop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes menuSlideDown {
+  from { opacity: 0; transform: scaleY(.85) translateY(-8px); }
+  to   { opacity: 1; transform: scaleY(1)   translateY(0); }
+}
+
+/* Partículas doradas que caen suavemente en el drawer */
+@keyframes goldDrop {
+  0%   { opacity: 0; transform: translate3d(0, -2vh, 0); }
+  15%  { opacity: 1; }
+  85%  { opacity: .6; }
+  100% { opacity: 0; transform: translate3d(0, 100vh, 0); }
+}
+
+/* Halo dorado pulsando en el top del drawer */
+@keyframes drawerHaloPulse {
+  0%, 100% { opacity: .35; }
+  50%      { opacity: .65; }
+}
+
+/* ── Wrapper ── */
+.navWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(30, 15, 46, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,.25);
+  padding: 0 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 12rem;          /* + alto para que el logo respire */
+  gap: 2rem;
+  animation: navSlideDown .6s cubic-bezier(.22,1,.36,1) both;
+}
+
+.navWrapperScrolled {
+  box-shadow: 0 4px 32px rgba(0,0,0,.25);
+}
+
+/* ── Logo ── */
+.navLogo img {
+  height: 10.5rem;        /* protagonista visual, ocupa ~88% del nav */
+  width: auto;
+  border-radius: 14px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(201,168,76,.25));
+  transition: transform .25s var(--ease), filter .25s var(--ease);
+}
+
+.navLogo img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 16px rgba(201,168,76,.4));
+}
+
+/* ── Nav links ── */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+  list-style: none;
+  transition: none;
+}
+
+.navLinks a {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.78);
+  padding: .8rem 0;
+  transition: color .35s var(--ease);
+}
+
+/* Línea dorada que se dibuja desde el centro al hover/active */
+.navLinks a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent);
+  transition: width .45s var(--ease), left .45s var(--ease);
+}
+
+.navLinks a:hover,
+.navLinks a.active {
+  color: var(--gold-light);
+}
+
+.navLinks a:hover::after,
+.navLinks a.active::after {
+  width: 110%;
+  left: -5%;
+}
+
+/* ── Auth buttons zone ── */
+.navAuth {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* ── Buttons ── */
+.btnNavGhost {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.80);
+  background: transparent;
+  border: 1.5px solid rgba(201,168,76,.45);
+  border-radius: var(--r);
+  padding: .7rem 1.8rem;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+}
+
+.btnNavGhost:hover {
+  background: rgba(201,168,76,.12);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.btnNavSolid {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--dark);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  border: none;
+  border-radius: var(--r);
+  padding: .8rem 2rem;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  box-shadow: 0 2px 12px rgba(201,168,76,.35);
+}
+
+.btnNavSolid:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(201,168,76,.45);
+}
+
+/* ── Cart badge ── */
+.navCartBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 1rem;
+  font-weight: 800;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 2rem;
+  padding: 0 .4rem;
+  margin-left: .6rem;
+  line-height: 1;
+  vertical-align: middle;
+  animation: badgePop .3s cubic-bezier(.22,1,.36,1);
+}
+
+/* ── Hamburger ── */
+.navHamburger {
+  display: none;
+  flex-direction: column;
+  gap: .5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: .4rem;
+}
+
+.navHamburger span {
+  display: block;
+  width: 2.4rem;
+  height: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  transition: all .3s var(--ease);
+}
+
+.navHamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navHamburger.open span:nth-child(2) { opacity: 0; }
+.navHamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .navWrapper { padding: 0 2.4rem; }
+}
+
+@media (max-width: 768px) {
+  /* Logo más pequeño en mobile para no comer espacio */
+  .navLogo img { height: 7rem; }
+  .navWrapper  { height: 9rem; }
+
+  /* OJO: el navWrapper tiene backdrop-filter (crea containing block).
+     Por eso usamos position:absolute con top:100% (justo bajo el nav)
+     en lugar de position:fixed — funciona DENTRO del containing block. */
+
+  .navLinks {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: calc(100vh - 9rem);
+    background: rgba(30, 15, 46, 0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 4rem 2rem 12rem;
+    gap: 2.4rem;
+    overflow: hidden;                         /* recorta las partículas */
+    box-sizing: border-box;
+  }
+
+  /* Halo dorado arriba del drawer (radial gradient ambiental) */
+  .navLinks::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: radial-gradient(
+      ellipse 60% 80% at 50% 0%,
+      rgba(201, 168, 76, .18),
+      rgba(125, 78, 165, .08) 40%,
+      transparent 75%
+    );
+    pointer-events: none;
+    animation: drawerHaloPulse 5s ease-in-out infinite;
+  }
+
+  /* Partícula dorada cayendo (doble usando ::before del primer hijo no es trivial,
+     usamos un pseudo-element on the open variant más abajo) */
+  .navLinks.open::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow:
+       0 0 8px 2px rgba(232, 207, 130, .7),
+       40vw -20vh 0 -1px var(--gold),
+       40vw -20vh 6px 1px rgba(201, 168, 76, .4);
+    pointer-events: none;
+    animation: goldDrop 7s linear infinite;
+    animation-delay: 0s;
+  }
+
+  .navLinks.open {
+    display: flex;
+    animation: menuSlideDown .35s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .navLinks a {
+    font-size: 1.8rem;
+    padding: 1.2rem 0;
+  }
+
+  /* Auth buttons: panel sticky abajo del drawer */
+  .navAuth {
+    display: none;
+  }
+
+  .navAuth.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: calc(100vh - 9rem - 14rem);          /* 14rem antes del fondo del drawer */
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 4rem);
+    max-width: 32rem;
+    padding: 2.4rem 0 0;
+    gap: 1.2rem;
+    border-top: 1px solid rgba(201, 168, 76, .25);
+    background: transparent;
+    z-index: 1;
+  }
+
+  .navAuth.open a,
+  .navAuth.open a button { width: 100%; }
+  .navAuth.open .btnNavGhost,
+  .navAuth.open .btnNavSolid {
+    width: 100%;
+    padding: 1.4rem;
+    font-size: 1.4rem;
+  }
+
+  .navHamburger { display: flex; }
+}

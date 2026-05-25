@@ -1,0 +1,137 @@
+/* Tarjetas — product grid + modal */
+@import '../styles/variables.css';
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Catalog grid ── */
+.catalogSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 6rem 6rem;
+}
+
+.catalogTitle {
+  font-family: var(--font-head);
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 3.2rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+  gap: 2.8rem;
+}
+
+/* ── Modal ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30,15,46,.7);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn .25s var(--ease);
+}
+
+.modalCard {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 4.8rem;
+  max-width: 56rem;
+  width: 100%;
+  box-shadow: var(--sh-lg);
+  position: relative;
+}
+
+.modalTitle {
+  font-family: var(--font-head);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 2.4rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.modalItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  color: var(--text);
+}
+
+.modalTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--border);
+}
+
+.modalActions {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 2.8rem;
+}
+
+.modalActions button {
+  flex: 1;
+  padding: 1.2rem;
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .25s var(--ease);
+}
+
+.modalSuccess {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.modalSuccessIcon {
+  font-size: 6rem;
+  display: block;
+  margin-bottom: 1.6rem;
+}
+
+.modalSuccess h3 {
+  font-family: var(--font-head);
+  font-size: 2.8rem;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.modalSuccess p {
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  margin-bottom: 2.4rem;
+}
+
+@media (max-width: 1024px) {
+  .catalogSection { padding: 2rem 2.4rem 4.8rem; }
+}
+
+@media (max-width: 768px) {
+  .catalogSection { padding: 2rem 1.6rem 4rem; }
+  .modalCard { padding: 3.2rem 2rem; }
+}

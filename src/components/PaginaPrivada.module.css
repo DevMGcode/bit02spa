@@ -1,0 +1,44 @@
+/* PaginaPrivada */
+@import '../styles/variables.css';
+
+.privateHeader {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+  padding: 4rem 6rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.privateGreeting {
+  font-family: var(--font-head);
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+.privateGreeting span { color: var(--gold-light); }
+
+.privateGreetingSub {
+  font-size: 1.5rem;
+  color: rgba(255,255,255,.65);
+  margin-top: .4rem;
+}
+
+.premiumBadge {
+  background: rgba(201,168,76,.15);
+  border: 1px solid rgba(201,168,76,.4);
+  border-radius: var(--r);
+  padding: 1.2rem 2.4rem;
+  color: var(--gold-light);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .privateHeader {
+    padding: 3.2rem 2.4rem;
+    flex-direction: column;
+    gap: 1.6rem;
+    text-align: center;
+  }
+}

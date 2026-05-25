@@ -1,0 +1,15 @@
+/* ProgressBar — slim gold bar at page top */
+@import '../../styles/variables.css';
+
+.progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--primary-h) 100%);
+  box-shadow: 0 0 10px rgba(201,168,76,.7);
+  z-index: 99998;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ProgressBar siempre visible — es una barra fina decorativa, no es movimiento intrusivo */

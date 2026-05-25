@@ -1,0 +1,36 @@
+/* PaginaNoEncontrada — 404 screen */
+@import '../styles/variables.css';
+
+.notFound {
+  min-height: calc(100vh - 7.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, var(--dark) 0%, #3d1f55 100%);
+  color: #fff;
+}
+
+.notFoundNumber {
+  font-family: var(--font-head);
+  font-size: clamp(10rem, 20vw, 18rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--gold);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+
+.notFound h2 {
+  font-family: var(--font-head);
+  font-size: 3rem;
+  margin-bottom: 1.6rem;
+}
+
+.notFound p {
+  font-size: 1.8rem;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 3.6rem;
+}

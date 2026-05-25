@@ -1,0 +1,37 @@
+/* ═══════════════════════════════════════════════════
+   Bendita Joya — Design variables
+   Central source of truth for all CSS custom properties.
+   Import this first in every other CSS file that needs variables.
+═══════════════════════════════════════════════════ */
+
+:root {
+  /* Colors */
+  --bg:          #faf8f5;
+  --bg-card:     #ffffff;
+  --dark:        #1e0f2e;
+  --primary:     #6b3d8f;
+  --primary-h:   #7d4ea5;
+  --gold:        #c9a84c;
+  --gold-light:  #e8cf82;
+  --rose:        #c9a0b8;
+  --text:        #2c2236;
+  --text-muted:  #7a6b88;
+  --border:      #e8dff0;
+  --cream:       #fdf6ee;
+
+  /* Typography — luxury serif + clean geometric sans */
+  --font-head: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Jost', 'Raleway', system-ui, sans-serif;
+
+  /* Shadows */
+  --sh-sm:  0 2px 8px  rgba(107,61,143,.10);
+  --sh-md:  0 8px 32px rgba(107,61,143,.14);
+  --sh-lg:  0 20px 60px rgba(107,61,143,.18);
+
+  /* Shape */
+  --r:    12px;
+  --r-lg: 24px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
