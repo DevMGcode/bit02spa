@@ -49,7 +49,7 @@ jobs:
           cache: 'npm'
 
       - name: Instalar dependencias
-        run: npm ci
+        run: npm install --prefer-offline --no-audit --no-fund
 
       - name: Build (Vite genera /dist con el base /bit02spa)
         run: npm run build
