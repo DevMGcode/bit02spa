@@ -1,0 +1,63 @@
+# ═══════════════════════════════════════════════════
+# CI — Integración Continua
+#
+# Se dispara en:
+#   - Push a la rama main
+#   - Cualquier Pull Request abierto contra main
+#
+# Verifica en orden:
+#   1. typecheck  → TypeScript strict pasa sin errores
+#   2. test       → Vitest corre las 28 pruebas (store, hooks, componentes)
+#   3. build      → Vite genera el bundle de producción sin warnings
+#
+# Si algún paso falla → la PR muestra el check rojo y bloquea el merge
+# (después de configurar branch protection en GitHub Settings).
+# ═══════════════════════════════════════════════════
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancela corridas viejas si llega un commit nuevo al mismo branch/PR
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck + Test + Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'              # cachea ~/.npm entre corridas → instala más rápido
+
+      - name: Instalar dependencias (reproducible)
+        run: npm ci
+
+      - name: TypeScript strict (sin emitir archivos)
+        run: npm run typecheck
+
+      - name: Vitest (28 pruebas)
+        run: npm test
+
+      - name: Build de producción (Vite)
+        run: npm run build
+
+      - name: Subir el bundle como artifact (debug si CI falla en deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ github.sha }}
+          path: dist
+          retention-days: 7
