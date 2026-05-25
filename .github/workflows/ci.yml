@@ -37,10 +37,10 @@ jobs:
       - name: Checkout del código
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js 20
+      - name: Configurar Node.js 22 LTS
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'        # LTS actual. Cumple engines de jsdom 29 + vitest 4.
           cache: 'npm'              # cachea ~/.npm entre corridas → instala más rápido
 
       - name: Instalar dependencias (reproducible)
